@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EV Recharge Bunk booking platform for administrators and EV owners.">
+  <title>EV Recharge Bunk | Login</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="landing-page">
+  <main class="auth-shell" aria-labelledby="app-title">
+    <section class="brand-panel">
+      <div class="brand-content">
+        <p class="eyebrow">EV Charging Slot Booking</p>
+        <h1 id="app-title">EV Recharge Bunk</h1>
+        <p class="brand-copy">Find nearby charging stations, check live slot vacancy, and reserve your recharge time before you arrive.</p>
+        <img class="brand-visual" src="./assets/images/ev-station.svg" alt="Electric vehicle at a charging station">
+        <div class="brand-stats" aria-label="Platform highlights">
+          <span><strong>2</strong> role modules</span>
+          <span><strong>24x7</strong> slot access</span>
+          <span><strong>Live</strong> map view</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-label="Authentication">
+      <div class="panel-header">
+        <p class="eyebrow">Secure access</p>
+        <h2>Sign in or create an account</h2>
+      </div>
+
+      <div class="segmented-control" role="tablist" aria-label="Authentication mode">
+        <button class="segment is-active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Login</button>
+        <button class="segment" type="button" data-auth-tab="register" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <div id="auth-message" class="message-banner" aria-live="polite"></div>
+
+      <form id="login-form" class="stacked-form" data-auth-panel="login" novalidate>
+        <label for="login-email">Email address</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+
+        <button class="primary-action" type="submit">Login</button>
+      </form>
+
+      <form id="register-form" class="stacked-form is-hidden" data-auth-panel="register" novalidate>
+        <label for="register-name">Full name</label>
+        <input id="register-name" name="name" type="text" autocomplete="name" required>
+
+        <label for="register-email">Email address</label>
+        <input id="register-email" name="email" type="email" autocomplete="email" required>
+
+        <label for="register-password">Password</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+
+        <label for="register-role">Account type</label>
+        <select id="register-role" name="role" required>
+          <option value="user">User</option>
+          <option value="admin">EV Admin</option>
+        </select>
+
+        <button class="primary-action" type="submit">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
