@@ -182,7 +182,7 @@ export function renderBunkMarkers(bunks = [], onMarkerClick = markerClickHandler
   bunks.forEach((bunk) => addBunkMarker(bunk, onMarkerClick));
 }
 
-export function focusBunk(bunk) {
+export function focusBunk(bunk, openInfo = false) {
   if (!mapInstance || !window.google?.maps || !bunk) return;
 
   const latitude = toNumber(bunk.latitude, null);
@@ -198,7 +198,7 @@ export function focusBunk(bunk) {
   mapInstance.setZoom(15);
 
   const marker = markers.get(bunk.id);
-  if (marker) {
+  if (marker && openInfo) {
     window.google.maps.event.trigger(marker, "click");
   }
 }
