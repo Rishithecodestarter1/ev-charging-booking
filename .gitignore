@@ -1,0 +1,22 @@
+# Local Firebase files
+.firebase/
+.firebaserc.local
+
+# Firebase build and deploy cache
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Dependency folders are intentionally not used by this project
+node_modules/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*
+
