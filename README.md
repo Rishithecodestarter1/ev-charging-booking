@@ -310,3 +310,20 @@ git commit -m "chore: final verification cleanup"
 - Logging happens through `logAction()` and `logError()`.
 - All Firebase writes are routed through module functions for maintainability.
 - Browser alerts are not used for validation messages. UI banners show errors and success states.
+
+## Local Verification Commands
+
+These checks were used during final cleanup:
+
+```bash
+node --check js/app.js
+node --check js/auth.js
+node --check js/admin.js
+node --check js/user.js
+node --check js/map.js
+node --check js/logging.js
+node --check js/utils.js
+node --check js/firebase-config.js
+rg -n "#[0-9A-Fa-f]{3,8}|hsl\\(|hsla\\(" css assets
+git rev-list --count HEAD
+```
