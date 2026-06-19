@@ -390,11 +390,6 @@ async function handleSlotSubmit(event) {
   const capacity = toPositiveInteger(data.capacity);
   const bookedCount = Number(existingSlot?.bookedCount || 0);
 
-  if (capacity < bookedCount) {
-    showMessage("#admin-message", "Capacity cannot be lower than the number of existing bookings.", "error");
-    return;
-  }
-
   setButtonLoading(saveButton, true, "Saving slot");
 
   try {
@@ -405,7 +400,7 @@ async function handleSlotSubmit(event) {
       endTime: data.endTime,
       capacity,
       bookedCount,
-      status: capacity <= bookedCount ? "full" : "available",
+      status: capacity <= 0 ? "full" : "available",
       updatedAt: serverTimestamp()
     };
 

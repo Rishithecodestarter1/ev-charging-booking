@@ -134,11 +134,13 @@ export function formatSlotTime(slot) {
 }
 
 export function getAvailableCount(slot) {
-  return Math.max(0, Number(slot.capacity || 0) - Number(slot.bookedCount || 0));
+  return Math.max(0, Number(slot.capacity || 0));
 }
 
 export function formatCapacity(slot) {
-  return `Available: ${getAvailableCount(slot)}/${Number(slot.capacity || 0)} slots`;
+  const available = getAvailableCount(slot);
+  const total = available + Number(slot.bookedCount || 0);
+  return `Available: ${available}/${total} slots`;
 }
 
 export function getStatusClass(status) {
